@@ -1,0 +1,141 @@
+<template>
+    <div class="slds-card application-form">
+        <div class="slds-card__header">
+            <h2 class="slds-card__header-title slds-text-heading_medium">Apply to Volunteer</h2>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={submitted}>
+                <div class="slds-illustration slds-illustration_small slds-text-align_center slds-m-top_large">
+                    <lightning-icon icon-name="utility:success" size="large" variant="success"></lightning-icon>
+                    <h3 class="slds-text-heading_medium slds-m-top_small">Application Received!</h3>
+                    <p class="slds-text-body_regular slds-m-top_small">
+                        Thank you for applying to volunteer. Our team will review your application and be in touch soon.
+                    </p>
+                </div>
+            </template>
+
+            <template if:false={submitted}>
+                <p class="slds-text-body_regular slds-m-bottom_medium">
+                    Complete the form below and a member of our team will review your application.
+                </p>
+
+                <!-- Personal Details -->
+                <fieldset class="slds-form-element slds-m-bottom_medium">
+                    <legend class="slds-form-element__legend slds-form-element__label slds-text-title">Personal Details</legend>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="First Name"
+                                value={firstName}
+                                required
+                                onchange={handleChange}
+                                data-field="firstName">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Last Name"
+                                value={lastName}
+                                required
+                                onchange={handleChange}
+                                data-field="lastName">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="email"
+                                label="Email Address"
+                                value={email}
+                                required
+                                onchange={handleChange}
+                                data-field="email">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="tel"
+                                label="Phone Number"
+                                value={phone}
+                                onchange={handleChange}
+                                data-field="phone">
+                            </lightning-input>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Employment -->
+                <fieldset class="slds-form-element slds-m-bottom_medium">
+                    <legend class="slds-form-element__legend slds-form-element__label slds-text-title">Employment</legend>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                        We ask this to ensure we can support your wellbeing as a volunteer.
+                    </p>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-combobox
+                                label="Employment Status"
+                                placeholder="Select..."
+                                value={employmentStatus}
+                                options={employmentOptions}
+                                onchange={handleChange}
+                                data-field="employmentStatus">
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                type="number"
+                                label="Current Weekly Work Hours"
+                                value={weeklyWorkHours}
+                                min="0"
+                                max="168"
+                                step="0.5"
+                                onchange={handleChange}
+                                data-field="weeklyWorkHours">
+                            </lightning-input>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Interests & Availability -->
+                <fieldset class="slds-form-element slds-m-bottom_medium">
+                    <legend class="slds-form-element__legend slds-form-element__label slds-text-title">Interests &amp; Availability</legend>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-textarea
+                                label="Areas of Interest"
+                                value={areasOfInterest}
+                                placeholder="Tell us what kinds of volunteering you're interested in..."
+                                onchange={handleChange}
+                                data-field="areasOfInterest">
+                            </lightning-textarea>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-textarea
+                                label="General Availability"
+                                value={availabilityNotes}
+                                placeholder="E.g. weekends, Tuesday evenings..."
+                                onchange={handleChange}
+                                data-field="availabilityNotes">
+                            </lightning-textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Error message -->
+                <template if:true={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <p>{errorMessage}</p>
+                    </div>
+                </template>
+
+                <lightning-button
+                    label="Submit Application"
+                    variant="brand"
+                    onclick={handleSubmit}
+                    disabled={isSubmitting}
+                    class="slds-m-top_medium">
+                </lightning-button>
+            </template>
+        </div>
+    </div>
+</template>

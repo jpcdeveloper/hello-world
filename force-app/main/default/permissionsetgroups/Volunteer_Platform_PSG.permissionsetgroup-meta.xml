@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Volunteer Platform Full Access</label>
+    <description>Combines Volunteer Manager, Shift Manager, and Reporting permissions. Assign to staff who manage all aspects of the volunteer platform.</description>
+    <permissionSets>Volunteer_Manager_Permissions</permissionSets>
+    <permissionSets>Shift_Manager_Permissions</permissionSets>
+    <permissionSets>Reporting_Permissions</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Weekly_Work_Hours__c</fullName>
+    <label>Current Weekly Work Hours</label>
+    <type>Number</type>
+    <precision>4</precision>
+    <scale>1</scale>
+    <description>Used for Working Time Regulations duty-of-care guardrail.</description>
+</CustomField>

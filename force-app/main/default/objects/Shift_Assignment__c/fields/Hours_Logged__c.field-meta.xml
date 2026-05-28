@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hours_Logged__c</fullName>
+    <label>Hours Logged</label>
+    <type>Number</type>
+    <precision>4</precision>
+    <scale>2</scale>
+    <description>Actual hours logged by the volunteer for this shift assignment.</description>
+</CustomField>

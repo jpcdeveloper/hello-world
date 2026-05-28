@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="DBS Expiry Alerts" icon-name="standard:contact">
+        <div slot="actions">
+            <lightning-button-group>
+                <lightning-button
+                    label="Expiring (30 days)"
+                    variant={expiringVariant}
+                    onclick={showExpiring}>
+                </lightning-button>
+                <lightning-button
+                    label="Expired"
+                    variant={expiredVariant}
+                    onclick={showExpired}>
+                </lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={hasAlerts}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={displayRecords}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasAlerts}>
+                    <div class="slds-text-align_center slds-m-top_medium">
+                        <p class="slds-text-color_success">No {filterLabel} DBS records.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

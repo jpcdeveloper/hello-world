@@ -1,0 +1,88 @@
+<template>
+    <div class="slds-card volunteer-opportunity-browser">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span>Volunteering Opportunities</span>
+                    </h2>
+                </div>
+            </header>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <!-- Filters -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Filter by Location"
+                        placeholder="All locations"
+                        value={selectedLocation}
+                        options={locationOptions}
+                        onchange={handleLocationChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading shifts..."></lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span>Unable to load shifts. Please try again later.</span>
+                </div>
+            </template>
+
+            <!-- Empty state -->
+            <template if:true={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-m-top_large">
+                    <div class="slds-text-longform">
+                        <p class="slds-text-body_regular">No shifts available right now. Check back soon!</p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Shift cards -->
+            <template if:true={hasShifts}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={filteredShifts} for:item="shift">
+                        <div key={shift.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_medium">
+                            <div class="slds-card slds-card_boundary shift-card">
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">{shift.name}</h3>
+                                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">
+                                        <lightning-icon icon-name="utility:date_time" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                        {shift.formattedDate}
+                                    </p>
+                                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">
+                                        <lightning-icon icon-name="utility:location" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                        {shift.location}
+                                    </p>
+                                    <template if:true={shift.requiredDbsLevel}>
+                                        <p class="slds-text-body_small slds-m-bottom_x-small">
+                                            <lightning-badge label={shift.dbsBadgeLabel} class="dbs-badge"></lightning-badge>
+                                        </p>
+                                    </template>
+                                    <template if:true={shift.isFull}>
+                                        <lightning-badge label="Full" class="slds-badge_inverse"></lightning-badge>
+                                    </template>
+                                </div>
+                                <div class="slds-card__footer">
+                                    <lightning-button
+                                        label="More Details"
+                                        variant="brand"
+                                        data-shift-id={shift.id}
+                                        onclick={handleViewDetails}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

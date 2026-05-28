@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Published_To_Portal__c</fullName>
+    <label>Published To Portal</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+    <description>When ticked, the shift becomes visible in the portal and a notification email is sent to opted-in volunteers.</description>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Skill</label>
+    <pluralLabel>Skills</pluralLabel>
+    <nameField>
+        <label>Skill Name</label>
+        <type>Text</type>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <description>Library of skills that can be required by shifts and held by volunteers.</description>
+</CustomObject>

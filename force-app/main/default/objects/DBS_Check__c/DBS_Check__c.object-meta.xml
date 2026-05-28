@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>DBS Check</label>
+    <pluralLabel>DBS Checks</pluralLabel>
+    <nameField>
+        <label>DBS Check Name</label>
+        <type>AutoNumber</type>
+        <displayFormat>DBS-{0000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <description>Full history of DBS checks per volunteer for audit purposes.</description>
+</CustomObject>

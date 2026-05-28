@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Last-Minute Cover Search" icon-name="standard:shift">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label="Select Shift"
+                        placeholder="Choose a shift..."
+                        value={selectedShiftId}
+                        options={shiftOptions}
+                        onchange={handleShiftChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-align-bottom">
+                    <lightning-button
+                        label="Find Volunteers"
+                        variant="brand"
+                        onclick={handleSearch}
+                        disabled={!selectedShiftId}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isSearching}>
+                <lightning-spinner alternative-text="Searching..."></lightning-spinner>
+            </template>
+
+            <template if:true={searched}>
+                <template if:true={hasCandidates}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">
+                        {candidates.length} volunteer(s) available and eligible.
+                    </p>
+                    <lightning-datatable
+                        key-field="contactId"
+                        data={candidates}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasCandidates}>
+                    <div class="slds-text-align_center slds-m-top_medium">
+                        <p class="slds-text-color_weak">No available volunteers found for this shift.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

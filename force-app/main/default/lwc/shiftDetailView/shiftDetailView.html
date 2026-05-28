@@ -1,0 +1,133 @@
+<template>
+    <div class="slds-card shift-detail-view">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading shift details..."></lightning-spinner>
+        </template>
+
+        <template if:true={shift}>
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title slds-text-heading_medium">{shift.name}</h2>
+                    </div>
+                    <div class="slds-no-flex">
+                        <lightning-button label="Back" onclick={handleBack} variant="neutral"></lightning-button>
+                    </div>
+                </header>
+            </div>
+
+            <div class="slds-card__body slds-card__body_inner">
+                <!-- Key details -->
+                <dl class="slds-dl_horizontal slds-m-bottom_medium">
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Date</dt>
+                    <dd class="slds-dl_horizontal__detail">{shift.formattedDate}</dd>
+
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Time</dt>
+                    <dd class="slds-dl_horizontal__detail">{shift.formattedTime}</dd>
+
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Location</dt>
+                    <dd class="slds-dl_horizontal__detail">{shift.location}</dd>
+
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Spaces</dt>
+                    <dd class="slds-dl_horizontal__detail">{shift.spacesLabel}</dd>
+                </dl>
+
+                <!-- DBS requirement -->
+                <template if:true={shift.requiredDbsLevel}>
+                    <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                        <p class="slds-text-body_regular">
+                            <strong>DBS Required:</strong> {shift.requiredDbsLevel}
+                        </p>
+                        <template if:false={shift.dbsEligible}>
+                            <p class="slds-text-color_error slds-m-top_x-small">
+                                <lightning-icon icon-name="utility:warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                {shift.dbsMessage}
+                            </p>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Skill flags -->
+                <template if:true={hasSkillFlags}>
+                    <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                        <p class="slds-text-title slds-m-bottom_x-small">Skills for this role:</p>
+                        <template for:each={skillFlags} for:item="flag">
+                            <span key={flag.skillId} class={flag.badgeClass}>
+                                <lightning-icon
+                                    icon-name={flag.icon}
+                                    size="x-small"
+                                    class="slds-m-right_xx-small">
+                                </lightning-icon>
+                                {flag.skillName}
+                            </span>
+                        </template>
+                        <template if:true={hasMissingSkills}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                                Skills you don&apos;t yet hold are shown above. Volunteering is still welcome — contact us to find out about training opportunities.
+                            </p>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Description -->
+                <template if:true={shift.description}>
+                    <div class="slds-m-bottom_medium">
+                        <h3 class="slds-text-title slds-m-bottom_x-small">About this shift</h3>
+                        <p class="slds-text-body_regular">{shift.description}</p>
+                    </div>
+                </template>
+
+                <!-- Sign-up actions -->
+                <template if:true={isAuthenticated}>
+                    <div class="slds-m-top_medium">
+                        <template if:true={shift.alreadySignedUp}>
+                            <div class="slds-notify slds-notify_alert slds-alert_informational" role="status">
+                                <span>You are already signed up for this shift.</span>
+                            </div>
+                        </template>
+                        <template if:false={shift.alreadySignedUp}>
+                            <template if:true={canSignUp}>
+                                <lightning-button
+                                    label="Sign Up"
+                                    variant="brand"
+                                    onclick={handleSignUp}
+                                    disabled={isSigningUp}>
+                                </lightning-button>
+                            </template>
+                            <template if:false={canSignUp}>
+                                <lightning-button
+                                    label="Sign Up"
+                                    variant="brand"
+                                    disabled>
+                                </lightning-button>
+                                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                                    {signUpBlockedReason}
+                                </p>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:false={isAuthenticated}>
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Apply to Volunteer"
+                            variant="brand"
+                            onclick={handleApply}>
+                        </lightning-button>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            Create an account to sign up for shifts.
+                        </p>
+                    </div>
+                </template>
+
+                <!-- Success toast area -->
+                <template if:true={signUpSuccess}>
+                    <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                        <p>You&apos;re signed up! We&apos;ll see you there.</p>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

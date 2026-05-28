@@ -1,0 +1,113 @@
+<template>
+    <div class="slds-card volunteer-profile">
+        <div class="slds-card__header">
+            <h2 class="slds-card__header-title slds-text-heading_medium">My Profile</h2>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading profile..."></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <!-- DBS Section -->
+                <section class="slds-section slds-is-open slds-m-bottom_medium">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate">DBS Details</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <lightning-record-edit-form record-id={contactId} object-api-name="Contact">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                    <lightning-input-field field-name="DBS_Level_Held__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                    <lightning-input-field field-name="DBS_Expiry_Date__c"></lightning-input-field>
+                                </div>
+                            </div>
+                            <lightning-button type="submit" label="Save DBS Details" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </section>
+
+                <!-- Availability Section -->
+                <section class="slds-section slds-is-open slds-m-bottom_medium">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span>Weekly Availability</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <template for:each={availabilityRecords} for:item="avail">
+                            <div key={avail.id} class="slds-grid slds-gutters slds-m-bottom_x-small">
+                                <div class="slds-col">{avail.dayOfWeek}</div>
+                                <div class="slds-col slds-text-color_weak">{avail.timeRange}</div>
+                                <div class="slds-col">
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        variant="bare"
+                                        alternative-text="Remove"
+                                        data-avail-id={avail.id}
+                                        onclick={handleDeleteAvailability}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </template>
+                        <lightning-button
+                            label="Add Availability"
+                            variant="neutral"
+                            onclick={handleAddAvailability}>
+                        </lightning-button>
+                    </div>
+                </section>
+
+                <!-- Blocked Dates Section -->
+                <section class="slds-section slds-is-open slds-m-bottom_medium">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span>Blocked Dates</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <template for:each={unavailabilityRecords} for:item="block">
+                            <div key={block.id} class="slds-grid slds-gutters slds-m-bottom_x-small">
+                                <div class="slds-col">{block.dateRange}</div>
+                                <div class="slds-col slds-text-color_weak">{block.reason}</div>
+                                <div class="slds-col">
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        variant="bare"
+                                        alternative-text="Remove"
+                                        data-block-id={block.id}
+                                        onclick={handleDeleteBlock}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </template>
+                        <lightning-button
+                            label="Add Blocked Date"
+                            variant="neutral"
+                            onclick={handleAddBlock}>
+                        </lightning-button>
+                    </div>
+                </section>
+
+                <!-- Preferences Section -->
+                <section class="slds-section slds-is-open slds-m-bottom_medium">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span>Preferences</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <lightning-record-edit-form record-id={contactId} object-api-name="Contact">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                    <lightning-input-field field-name="Max_Volunteer_Hours_Per_Week__c"></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                                    <lightning-input-field field-name="Email_Opt_In__c"></lightning-input-field>
+                                </div>
+                            </div>
+                            <lightning-button type="submit" label="Save Preferences" variant="brand"></lightning-button>
+                        </lightning-record-edit-form>
+                    </div>
+                </section>
+            </template>
+        </div>
+    </div>
+</template>

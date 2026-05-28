@@ -1,0 +1,66 @@
+<template>
+    <div class="slds-card my-shifts-dashboard">
+        <div class="slds-card__header">
+            <h2 class="slds-card__header-title slds-text-heading_medium">My Shifts</h2>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading your shifts..."></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <!-- Hours summary -->
+                <div class="slds-grid slds-gutters slds-m-bottom_large">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large slds-text-color_success">{totalHours}</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Total Hours</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-text-align_center">
+                            <p class="slds-text-heading_large">{upcomingCount}</p>
+                            <p class="slds-text-body_small slds-text-color_weak">Upcoming</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming shifts -->
+                <template if:true={hasUpcoming}>
+                    <h3 class="slds-text-title slds-m-bottom_small">Upcoming Shifts</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={upcomingShifts}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+                <!-- Past shifts -->
+                <template if:true={hasPast}>
+                    <h3 class="slds-text-title slds-m-top_large slds-m-bottom_small">Past Shifts</h3>
+                    <lightning-datatable
+                        key-field="id"
+                        data={pastShifts}
+                        columns={pastColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+
+                <!-- Empty state -->
+                <template if:false={hasAny}>
+                    <div class="slds-text-align_center slds-m-top_large">
+                        <p class="slds-text-body_regular">You haven&apos;t signed up for any shifts yet.</p>
+                        <lightning-button
+                            label="Find Shifts"
+                            variant="brand"
+                            onclick={handleFindShifts}
+                            class="slds-m-top_small">
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

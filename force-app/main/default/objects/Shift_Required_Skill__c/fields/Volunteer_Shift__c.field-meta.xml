@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Volunteer_Shift__c</fullName>
+    <label>Volunteer Shift</label>
+    <type>MasterDetail</type>
+    <referenceTo>Volunteer_Shift__c</referenceTo>
+    <relationshipLabel>Shift Required Skills</relationshipLabel>
+    <relationshipName>Shift_Required_Skills</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

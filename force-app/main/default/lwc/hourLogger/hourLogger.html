@@ -1,0 +1,52 @@
+<template>
+    <div class="slds-card hour-logger">
+        <div class="slds-card__header">
+            <h2 class="slds-card__header-title">Log Hours</h2>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={success}>
+                    <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                        <p>Hours logged successfully!</p>
+                    </div>
+                </template>
+                <template if:false={success}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
+                            <lightning-combobox
+                                label="Select Shift"
+                                placeholder="Choose a completed shift"
+                                value={selectedAssignmentId}
+                                options={assignmentOptions}
+                                onchange={handleAssignmentChange}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
+                            <lightning-input
+                                type="number"
+                                label="Hours"
+                                value={hours}
+                                min="0.5"
+                                max="24"
+                                step="0.5"
+                                onchange={handleHoursChange}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <lightning-button
+                        label="Log Hours"
+                        variant="brand"
+                        onclick={handleSubmit}
+                        disabled={isSubmitDisabled}>
+                    </lightning-button>
+                    <template if:true={errorMessage}>
+                        <p class="slds-text-color_error slds-m-top_x-small">{errorMessage}</p>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>
